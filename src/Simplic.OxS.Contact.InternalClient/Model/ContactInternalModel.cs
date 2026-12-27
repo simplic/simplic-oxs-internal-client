@@ -11,6 +11,27 @@ public class ContactInternalModel
     public AddressInternalModel Address { get; set; } = new AddressInternalModel();
 
     /// <summary>
+    /// Gets or sets the primary email address.
+    /// </summary>
+    public EmailAddressInternalModel? PrimaryEmailAddress { get; set; }
+
+    /// <summary>
+    /// Gets or sets the primary phone number
+    /// </summary>
+    public PhoneNumberInternalModel? PrimaryPhoneNumber { get; set; }
+
+    /// <summary>
+    /// Gets or sets the email addresses.
+    /// </summary>
+
+    public IList<EmailAddressInternalModel> EmailAddresses { get; set; } = new List<EmailAddressInternalModel>();
+
+    /// <summary>
+    /// Gets or sets the phone numbers.
+    /// </summary>
+    public IList<PhoneNumberInternalModel> PhoneNumbers { get; set; } = new List<PhoneNumberInternalModel>();
+
+    /// <summary>
     /// Gets or sets the id.
     /// </summary>
     public Guid Id { get; set; }
@@ -117,4 +138,36 @@ public class ClosedDayModel
     /// Gets or sets the reason for the closure (e.g., "Holiday", "Vacation", "Special Event").
     /// </summary>
     public string? Reason { get; set; }
+}
+
+/// <summary>
+/// Represents the internal model of a phone number.
+/// </summary>
+public class PhoneNumberInternalModel
+{
+    /// <summary>
+    /// Gets or sets the phone number.
+    /// </summary>
+    public string? Number { get; set; }
+
+    /// <summary>
+    /// Gets or sets the type of the phone number.
+    /// </summary>
+    public string? Type { get; set; }
+}
+
+/// <summary>
+/// Represents the internal model of an email address.
+/// </summary>
+public class EmailAddressInternalModel
+{
+    /// <summary>
+    /// Gets or sets the email.
+    /// </summary>
+    public string? Email { get; set; }
+
+    /// <summary>
+    /// Gets or sets the type of the email.
+    /// </summary>
+    public string? Type { get; set; }
 }
